@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: library-management
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/bookmanage3?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true
+    username: root
+    password: root
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  port: 8080
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+# JWT配置
+jwt:
+  secret: library-management-secret-key-2024-springboot3-vue3-system
+  expiration: 86400000  # 24小时(毫秒)
+
+# 文件上传配置
+file:
+  upload-path: ./uploads/  # backend/uploads/ (相对于运行目录)
+  access-path: /uploads/**
+ai:
+  api-url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+  model-name: qwen-turbo
+  max-tokens: 2048
+  temperature: 0.95
+  api-key: sk-6dd43398b6b649f0b8b42ff8b92bf8aa  # 替换为你的API Key
+
